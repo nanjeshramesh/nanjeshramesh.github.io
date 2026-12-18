@@ -337,29 +337,6 @@ a {
   gap: 0.5rem;
 }
 
-.company-badge {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 0.2rem 0.55rem;
-  border-radius: 4px;
-  letter-spacing: 0.02em;
-  line-height: 1;
-}
-
-.company-badge--aws {
-  background: #ff9900;
-  color: #0b0d12;
-  text-transform: lowercase;
-}
-
-.company-badge--amex {
-  background: #006fcf;
-  color: #ffffff;
-  text-transform: uppercase;
-}
-
 .company-logo {
   height: 1.5rem;
   width: auto;
