@@ -8,9 +8,30 @@
   --coral: #ff6b4a;
   --coral-soft: rgba(255, 107, 74, 0.14);
   --border: #e6e2d9;
+  --nav-bg: rgba(250, 249, 247, 0.85);
+  --dot: rgba(31, 35, 40, 0.045);
+  --merged-bg: rgba(47, 138, 69, 0.12);
+  --merged-text: #2f7d43;
   --radius: 10px;
   --max-width: 760px;
   --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1115;
+  --bg-alt: #171a21;
+  --text: #e8eaed;
+  --text-muted: #9aa1ac;
+  --accent: #9b8fff;
+  --accent-soft: rgba(155, 143, 255, 0.16);
+  --coral-soft: rgba(255, 107, 74, 0.18);
+  --border: #2a2e37;
+  --nav-bg: rgba(15, 17, 21, 0.85);
+  --dot: rgba(255, 255, 255, 0.05);
+  --merged-bg: rgba(76, 175, 125, 0.16);
+  --merged-text: #5fcf8f;
+  color-scheme: dark;
 }
 
 * {
@@ -25,7 +46,7 @@ html {
 
 body {
   background-color: var(--bg);
-  background-image: radial-gradient(circle, rgba(31, 35, 40, 0.045) 1px, transparent 1px);
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
   background-size: 28px 28px;
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -45,7 +66,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(250, 249, 247, 0.85);
+  background: var(--nav-bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -191,7 +212,7 @@ a {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: #6c5ce7;
   color: #ffffff;
 }
 
@@ -343,6 +364,51 @@ a {
   vertical-align: middle;
 }
 
+:root[data-theme="dark"] .company-logo--aws {
+  background: #ffffff;
+  border-radius: 5px;
+  padding: 3px 6px;
+  box-sizing: content-box;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  margin-top: -0.3rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.theme-toggle svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
 .job-dates {
   color: var(--text-muted);
   font-size: 0.9rem;
@@ -430,6 +496,10 @@ a {
   margin-bottom: 1.25rem;
 }
 
+.arch-diagram text:not([fill]) {
+  fill: var(--text);
+}
+
 .project-body p {
   color: var(--text-muted);
   margin-bottom: 0.6rem;
@@ -479,8 +549,8 @@ a {
 }
 
 .oss-status--merged {
-  background: rgba(47, 138, 69, 0.12);
-  color: #2f7d43;
+  background: var(--merged-bg);
+  color: var(--merged-text);
 }
 
 .oss-status--open {

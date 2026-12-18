@@ -47,3 +47,44 @@ if ("IntersectionObserver" in window && !prefersReducedMotion) {
 
   revealEls.forEach((el) => revealObserver.observe(el));
 }
+
+// Light/dark theme toggle. The initial theme is set by an inline script in
+// <head> (saved choice, else the system preference); this wires up the button.
+(() => {
+  const button = document.getElementById("theme-toggle");
+  if (!button) return;
+  const root = document.documentElement;
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const apply = (theme) => {
+    root.setAttribute("data-theme", theme);
+    button.setAttribute(
+      "aria-label",
+      theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+    );
+  };
+
+  const saved = () => {
+    try {
+      const t = localStorage.getItem("theme");
+      return t === "light" || t === "dark" ? t : null;
+    } catch (e) {
+      return null;
+    }
+  };
+
+  apply(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
+  button.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    apply(next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch (e) {}
+  });
+
+  // Follow the system setting live until the visitor makes their own choice.
+  media.addEventListener("change", (e) => {
+    if (!saved()) apply(e.matches ? "dark" : "light");
+  });
+})();
