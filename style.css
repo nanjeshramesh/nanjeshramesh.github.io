@@ -360,6 +360,12 @@ a {
   text-transform: uppercase;
 }
 
+.company-badge--qualtrics {
+  background: #0e7c86;
+  color: #ffffff;
+  text-transform: lowercase;
+}
+
 .job-dates {
   color: var(--text-muted);
   font-size: 0.9rem;
